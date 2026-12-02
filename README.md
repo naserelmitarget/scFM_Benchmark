@@ -25,7 +25,8 @@ Literature basis (in `papers/` references): Baek et al. 2025 (scFM review), SCMB
 
 | Question | Model | Needs | Notebook |
 |---|---|---|---|
-| Knock out / overexpress one gene or a combination; which cells and which other genes move | Geneformer | your counts (Ensembl IDs); zero-shot | `01`, `07` |
+| Knock out / overexpress one gene or a combination; which cells and which other genes move | Geneformer | your counts (Ensembl IDs); zero-shot | `01`, `07`, `10` |
+| Does an in-silico knockout / overexpression reproduce a measured disease cohort (composition, embedding direction, DEGs) | Geneformer + your cohort's embeddings and DE tables | the cohort and controls embedded with the same model; DE tables | `10` |
 | Which gene perturbation moves cells from state A to state B (disease → healthy, zonation, …) | Geneformer + fine-tuned classifier | labelled cells for both states, ≥ 2 donors each | `01`, `07` |
 | Expression of every gene after a knockdown, incl. unseen single/double perturbations | scGPT perturbation model | Perturb-seq of the same cell context for fine-tuning (K562 model included) | `02` |
 | What would my cells look like under drug / cytokine / donor condition X | Stack-Aligned in-context prompting | measured cells under X as prompt | `03`, `08` |
@@ -130,8 +131,9 @@ Tahoe-100M metadata (HepG2 statin dose series located, cells not downloaded), in
 | `07_hlica_geneformer_questions` | LIPA knockout in hepatocytes vs Kupffer cells, HMGCR knockout vs overexpression, PPARA/SREBF2 overexpression, ABCA1+ABCG1 combination, periportal→pericentral zonation target scan, CD74 across cell types |
 | `08_hlica_stack_drugs` | Dabrafenib / Belinostat / Atorvastatin prompts on liver nuclei, prompt-sensitivity check, zonation-transfer positive control |
 | `09_hlica_tahoe_scgpt` | Tahoe-x1, scGPT and Geneformer liver embeddings; cell-type vs study silhouettes; LIPA/HMGCR/ABCA1 gene neighbourhoods |
+| `10_hlica_lipa_knockout_vs_overexpression` | LIPA knockout and LIPA overexpression on all 7,866 HLiCA nuclei (direct Geneformer forward passes, `scripts/14_*`): cell shifts, k-NN composition before/after, centroid drift, UMAP displacement, alignment with the real LAL-D disease axis and a LAL-D-vs-control classifier, genome-wide affected-gene ranking vs the measured LAL-D DEGs and lipid programmes |
 
-Scripts `scripts/00–13_*.py` are the batch versions used for the report (PBMC benchmarks, Perturb-seq fine-tune, cardiomyopathy
+Scripts `scripts/00–14_*.py` are the batch versions used for the report (PBMC benchmarks, Perturb-seq fine-tune, cardiomyopathy
 target scan, LAL-D tests, statin prompting); run them with `source scfm_env.sh && ASCEND_RT_VISIBLE_DEVICES=<n> python scripts/<name>.py`.
 
 ## 6. Licences
