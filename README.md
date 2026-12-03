@@ -3,8 +3,8 @@
 A feasibility study and working toolkit for running single-cell foundation models (scFMs) on the HUVYA server
 (Kunpeng 920 aarch64, 8 × Ascend 910B3 NPUs, CANN 9.1) and asking perturbation questions:
 *what happens to a tissue when a gene is knocked out or overexpressed, when a drug is applied, when a patient carries
-a disease variant?* Four models were installed, ported to the NPU, benchmarked on public data and tested on an in-house
-LAL-D (lysosomal acid lipase deficiency, LIPA c.607G>A) liver/PBMC cohort. Ten Jupyter notebooks expose every capability.
+a disease variant?* Five models were installed, ported to the NPU, benchmarked on public data and tested on an in-house
+LAL-D (lysosomal acid lipase deficiency, LIPA c.607G>A) liver/PBMC cohort. Twelve Jupyter notebooks expose every capability.
 
 Full results and discussion: [`FEASIBILITY_REPORT.md`](FEASIBILITY_REPORT.md).
 
@@ -18,6 +18,7 @@ Full results and discussion: [`FEASIBILITY_REPORT.md`](FEASIBILITY_REPORT.md).
 | **scGPT** | Bo Wang lab (Toronto); *Nature Methods* 2024 | Generative transformer over gene tokens with **binned expression values** (51 bins), masked-value prediction with iterative attention masking; pretrained on **33 M human cells** (CELLxGENE). Fine-tunable heads for annotation, batch/multi-omics integration, GRN and **Perturb-seq perturbation prediction** (predicts post-perturbation expression of every gene). | ~51M params; MIT; weights on the authors' Google Drive (whole-human and organ-specific) |
 | **Stack** | Arc Institute; bioRxiv Jan 2026 (Dong et al.) | Encoder-decoder with **tabular attention**: each cell → 100 learned gene-module tokens; blocks alternate attention within a cell and **across the cells of a sample**, so a cell's embedding depends on its context. Pretrained on **149 M scBaseCount cells**; the *Aligned* checkpoint is post-trained for **in-context prompting** (prompt = cells under a condition, query = your cells → predicted expression of your cells under that condition). | 217M params; **non-commercial** licence; HF `arcinstitute/Stack-Large`, `Stack-Large-Aligned` |
 | **Tahoe-x1** | Tahoe Therapeutics; bioRxiv Oct 2025 | scGPT-style masked-expression transformer on MosaicML llm-foundry; pretrained on **266 M cells** including **Tahoe-100M** (50 cancer lines × 1,100 drugs). Public inference code gives cell/gene embeddings only. | 70M / 1.3B / 3B; Apache-2.0; HF `tahoebio/Tahoe-x1` |
+| **CellGemma** | Google DeepMind; released Dec 2026 (gemma.ai/models/cellgemma) | **Gene-language model**: Gemma 4 E4B fine-tuned so that each of ~20 k human protein-coding genes is one token. The prompt is text: the 1,000 most expressed genes of a control cell ("Source"), a dataset mean-shift baseline, and the perturbation (drug **name + SMILES + concentration**; gene **knockdown** as a STRING knowledge-graph sentence; cytokine; clinical treatment; combinations). Output is a **ranked list of `+GENE` / `-GENE`** tokens (up / down); a shipped per-dataset MLP decoder converts ranks into expression deltas. Trained on Tahoe-100M, L1000, sci-Plex, EmeraldBay (drugs), Nadig/Replogle K562-HepG2-Jurkat-RPE1, VCC, Norman (CRISPR), Parse, Dong, TISCH (cytokines/clinical). | 8 B params (4.5 B effective), bf16 15.6 GB; Apache-2.0, not gated; HF `google/cellgemma-e4b` |
 
 Literature basis (in `papers/` references): Baek et al. 2025 (scFM review), SCMBench (Nat Commun 2026, FMs vs domain-specific models for multi-omics integration), Liu et al. 2025 (Nat Methods multimodal integration benchmark), Dong et al. 2026 (Stack).
 
@@ -33,6 +34,7 @@ Literature basis (in `papers/` references): Baek et al. 2025 (scFM review), SCMB
 | Gene-level reasoning: which genes belong with LIPA, HMGCR, ABCA1 … (zero-shot gene space) | scGPT (best), Geneformer, Tahoe-x1 | nothing but the model | `02`, `09` |
 | Cell-type annotation, batch-robust embeddings, disease-state scoring across donors | Stack (best zero-shot), Geneformer, scGPT, Tahoe-x1 | counts; labels for supervised use | `00`, `04`, `09` |
 | Whole-tissue report: knockout / drug / CNV / dose → per-cell-type DE, enrichment, composition proxy | pipeline over the backends | a tissue h5ad + a perturbation spec | `05` |
+| **Ranked up / down gene list** after a gene knockdown, a drug (any SMILES + dose), a cytokine or a combination, for any cell or pseudobulk given as a gene list | CellGemma | a control expression profile (your own data works) | `11` |
 
 What no model does out of the box: predict cell-type **abundance** changes (handled as a proliferation/apoptosis proxy in `05`),
 take **DNA variants** as input (variants enter as knockout/overexpression proxies or as fine-tuning labels), or simulate a
@@ -97,6 +99,17 @@ python -c "from huggingface_hub import snapshot_download as s; s('arcinstitute/S
 git clone https://github.com/tahoebio/tahoe-x1 models/tahoe_x1_repo
 ```
 
+CellGemma needs **transformers ≥ 5** (Gemma 4), which is incompatible with the Geneformer/scGPT env, so it lives in its own venv:
+```bash
+/opt/py311/bin/python -m venv --system-site-packages env_cellgemma && cp env/pip.conf env_cellgemma/pip.conf
+source env_cellgemma/bin/activate      # cellgemma_env.sh does this and sources the CANN set_env.sh
+pip install "transformers==5.25.1" "accelerate>=1.2" "safetensors>=0.5" "huggingface_hub>=1.0" pandas scipy matplotlib seaborn scikit-learn ipykernel nbconvert
+python -c "from huggingface_hub import snapshot_download as s; s('google/cellgemma-e4b', local_dir='models/CellGemma/cellgemma-e4b', max_workers=2)"   # 15.6 GB
+```
+Wrapper `scripts/cellgemma_npu.py` loads it in bf16 with eager attention on one NPU (~18 GB HBM) and builds prompts from the shipped
+control cells or from your own pseudobulk; Jupyter kernel **CellGemma (transformers 5, Ascend NPU)**. Greedy decoding of ~1,500 tokens
+takes a few minutes per prompt on a 910B.
+
 ### 4.3 NPU specifics (handled by `scripts/npu_compat.py`, but good to know)
 - Import `npu_compat` first: it loads `torch_npu.contrib.transfer_to_npu` (so `"cuda"` means NPU) and disables PyTorch's
   MultiheadAttention fast path (NestedTensor ops are missing on Ascend).
@@ -132,13 +145,14 @@ Tahoe-100M metadata (HepG2 statin dose series located, cells not downloaded), in
 | `08_hlica_stack_drugs` | Dabrafenib / Belinostat / Atorvastatin prompts on liver nuclei, prompt-sensitivity check, zonation-transfer positive control |
 | `09_hlica_tahoe_scgpt` | Tahoe-x1, scGPT and Geneformer liver embeddings; cell-type vs study silhouettes; LIPA/HMGCR/ABCA1 gene neighbourhoods |
 | `10_hlica_lipa_knockout_vs_overexpression` | LIPA knockout and LIPA overexpression on all 7,866 HLiCA nuclei (direct Geneformer forward passes, `scripts/14_*`): cell shifts, k-NN composition before/after, centroid drift, UMAP displacement, alignment with the real LAL-D disease axis and a LAL-D-vs-control classifier, genome-wide affected-gene ranking vs the measured LAL-D DEGs and lipid programmes |
+| `11_cellgemma_lipa_statin_lald` | CellGemma: model-card sanity checks, LIPA knockdown on K562 and on your control liver nuclei (per dataset / per donor / sampled replicates) compared direction-aware with the measured LAL-D DEGs, statins (atorvastatin, simvastatin, rosuvastatin; 1 and 10 µM) on A549, control and LAL-D hepatocytes, knockdown + statin combination |
 
 Results kept in git: `results/hlica_lipa/` holds the figures and tables of the LIPA knockout / overexpression analysis on the HLiCA liver and the written comparison with the LAL-D patients (`REPORT_LIPA_in_silico_vs_LALD_patients.md`).
 
-Scripts `scripts/00–14_*.py` are the batch versions used for the report (PBMC benchmarks, Perturb-seq fine-tune, cardiomyopathy
+Scripts `scripts/00–16_*.py` are the batch versions (`15`/`16` and `cellgemma_npu.py` run in the CellGemma env) used for the report (PBMC benchmarks, Perturb-seq fine-tune, cardiomyopathy
 target scan, LAL-D tests, statin prompting); run them with `source scfm_env.sh && ASCEND_RT_VISIBLE_DEVICES=<n> python scripts/<name>.py`.
 
 ## 6. Licences
-Geneformer (Apache-2.0), scGPT (MIT), Tahoe-x1 (Apache-2.0) are permissive. Stack code is CC BY-NC-SA 4.0 and its weights carry
+Geneformer (Apache-2.0), scGPT (MIT), Tahoe-x1 (Apache-2.0) and CellGemma (Apache-2.0) are permissive. Stack code is CC BY-NC-SA 4.0 and its weights carry
 the Arc Research Institute non-commercial licence: use for internal research/evaluation only, or obtain a licence from Arc.
 Perturb-Sapiens predictions (Arc) are CC BY 4.0. Public datasets keep their own terms; the in-house LAL-D data are not distributed.
