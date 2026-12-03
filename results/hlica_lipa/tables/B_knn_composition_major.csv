@@ -1,0 +1,17 @@
+celltype_major,base,ko,oe,delta_KO,delta_OE
+B_cell,513,513,515,0,2
+Cholangiocyte,500,500,500,0,0
+DC,573,573,557,0,-16
+Endothelial,436,436,435,0,-1
+Fibroblast,515,515,512,0,-3
+Hepatocyte,382,380,390,-2,8
+Hepatocyte_pericentral,632,633,641,1,9
+Hepatocyte_periportal,514,515,497,1,-17
+Kupffer,608,608,635,0,27
+LSEC,564,564,566,0,2
+Macrophage,354,355,355,1,1
+Monocyte,352,351,343,-1,-9
+NK,528,528,523,0,-5
+Other,468,468,464,0,-4
+Stellate,501,501,503,0,2
+T_cell,426,426,430,0,4

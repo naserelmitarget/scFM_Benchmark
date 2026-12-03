@@ -133,6 +133,8 @@ Tahoe-100M metadata (HepG2 statin dose series located, cells not downloaded), in
 | `09_hlica_tahoe_scgpt` | Tahoe-x1, scGPT and Geneformer liver embeddings; cell-type vs study silhouettes; LIPA/HMGCR/ABCA1 gene neighbourhoods |
 | `10_hlica_lipa_knockout_vs_overexpression` | LIPA knockout and LIPA overexpression on all 7,866 HLiCA nuclei (direct Geneformer forward passes, `scripts/14_*`): cell shifts, k-NN composition before/after, centroid drift, UMAP displacement, alignment with the real LAL-D disease axis and a LAL-D-vs-control classifier, genome-wide affected-gene ranking vs the measured LAL-D DEGs and lipid programmes |
 
+Results kept in git: `results/hlica_lipa/` holds the figures and tables of the LIPA knockout / overexpression analysis on the HLiCA liver and the written comparison with the LAL-D patients (`REPORT_LIPA_in_silico_vs_LALD_patients.md`).
+
 Scripts `scripts/00–14_*.py` are the batch versions used for the report (PBMC benchmarks, Perturb-seq fine-tune, cardiomyopathy
 target scan, LAL-D tests, statin prompting); run them with `source scfm_env.sh && ASCEND_RT_VISIBLE_DEVICES=<n> python scripts/<name>.py`.
 

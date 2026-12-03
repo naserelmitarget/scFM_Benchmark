@@ -1,8 +1,8 @@
 env/
-models/
-input/
-output/
-figures/
+/models/
+/input/
+/output/
+/figures/
 .hf_cache/
 papers/*.pdf
 __pycache__/
