@@ -1,0 +1,1 @@
+{"key": "E2_LIPA_kd_Control_Watson2025_Endothelial", "perturbation": "Gene knockdown: LIPA", "source": "group_ct:Control|Control_Watson2025|Endothelial", "text": "+SLC9A5 +DDX49 +RBIS +NAT9 +ATG4D +KRT10", "up": ["SLC9A5", "DDX49", "RBIS", "NAT9", "ATG4D", "KRT10"], "down": [], "n_prompt_genes": 17210, "temperature": 0.0, "seed": 0}

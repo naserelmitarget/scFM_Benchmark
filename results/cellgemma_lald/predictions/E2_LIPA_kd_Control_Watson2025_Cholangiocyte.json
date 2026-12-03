@@ -1,0 +1,1 @@
+{"key": "E2_LIPA_kd_Control_Watson2025_Cholangiocyte", "perturbation": "Gene knockdown: LIPA", "source": "group_ct:Control|Control_Watson2025|Cholangiocyte", "text": "+PARP6 +AGAP3", "up": ["PARP6", "AGAP3"], "down": [], "n_prompt_genes": 16286, "temperature": 0.0, "seed": 0}

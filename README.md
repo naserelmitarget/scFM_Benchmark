@@ -50,6 +50,8 @@ take **DNA variants** as input (variants enter as knockout/overexpression proxie
 | LAL-D liver: did the model reproduce the disease signature? | no (LIPA deletion inert; classifier learns the state, 97.5 % on held-out patient) | n/a | no (prompting prompt-insensitive on liver nuclei and on PBMC) | n/a (embeddings only) |
 | HLiCA liver, cell-type vs study silhouette | 0.024 / 0.019 | **0.055 / 0.010** | – | −0.02 / 0.11 |
 
+CellGemma (8 B, separate env): loads in 12 s (bf16, 16 GB HBM), ~6 tokens/s, a 1,000-token answer (≈ 250 up + 250 down genes) takes ~3 min; the model-card examples are reproduced, but on liver-nucleus pseudobulks 29 of 35 LIPA-knockdown answers are degenerate, there is no donor consensus, and neither the LAL-D lipid programme nor the statin SREBP2 response is predicted (notebook 11, `results/cellgemma_lald/`).
+
 Applications that work today: cell-type annotation and cross-donor disease-state classification (all), gene-network
 hypotheses from the pretrained gene spaces (scGPT), knockout → affected-gene lists and target rankings when a state
 classifier exists (Geneformer), drug-effect transfer for strong acute perturbations in immune cells (Stack), Perturb-seq-trained
@@ -147,7 +149,7 @@ Tahoe-100M metadata (HepG2 statin dose series located, cells not downloaded), in
 | `10_hlica_lipa_knockout_vs_overexpression` | LIPA knockout and LIPA overexpression on all 7,866 HLiCA nuclei (direct Geneformer forward passes, `scripts/14_*`): cell shifts, k-NN composition before/after, centroid drift, UMAP displacement, alignment with the real LAL-D disease axis and a LAL-D-vs-control classifier, genome-wide affected-gene ranking vs the measured LAL-D DEGs and lipid programmes |
 | `11_cellgemma_lipa_statin_lald` | CellGemma: model-card sanity checks, LIPA knockdown on K562 and on your control liver nuclei (per dataset / per donor / sampled replicates) compared direction-aware with the measured LAL-D DEGs, statins (atorvastatin, simvastatin, rosuvastatin; 1 and 10 µM) on A549, control and LAL-D hepatocytes, knockdown + statin combination |
 
-Results kept in git: `results/hlica_lipa/` holds the figures and tables of the LIPA knockout / overexpression analysis on the HLiCA liver and the written comparison with the LAL-D patients (`REPORT_LIPA_in_silico_vs_LALD_patients.md`).
+Results kept in git: `results/hlica_lipa/` holds the figures and tables of the LIPA knockout / overexpression analysis on the HLiCA liver and the written comparison with the LAL-D patients (`REPORT_LIPA_in_silico_vs_LALD_patients.md`). `results/cellgemma_lald/` holds the CellGemma LIPA-knockdown / statin results (figures, tables, raw predictions) and the comparison with the patients (`REPORT_CellGemma_LIPA_statin_vs_LALD.md`).
 
 Scripts `scripts/00–16_*.py` are the batch versions (`15`/`16` and `cellgemma_npu.py` run in the CellGemma env) used for the report (PBMC benchmarks, Perturb-seq fine-tune, cardiomyopathy
 target scan, LAL-D tests, statin prompting); run them with `source scfm_env.sh && ASCEND_RT_VISIBLE_DEVICES=<n> python scripts/<name>.py`.

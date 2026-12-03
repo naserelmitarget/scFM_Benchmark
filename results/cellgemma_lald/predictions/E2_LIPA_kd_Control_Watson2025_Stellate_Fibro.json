@@ -1,0 +1,1 @@
+{"key": "E2_LIPA_kd_Control_Watson2025_Stellate_Fibro", "perturbation": "Gene knockdown: LIPA", "source": "group_ct:Control|Control_Watson2025|Stellate_Fibro", "text": "+ATG4D +IKZF4 +ZC2HC1A +SLC9A5 +ATG4D +PLA2G4C", "up": ["ATG4D", "IKZF4", "ZC2HC1A", "SLC9A5", "PLA2G4C"], "down": [], "n_prompt_genes": 17052, "temperature": 0.0, "seed": 0}

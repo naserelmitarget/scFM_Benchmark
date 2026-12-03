@@ -1,0 +1,1 @@
+{"key": "E2_LIPA_kd_Control_Andrews2022_Macrophage", "perturbation": "Gene knockdown: LIPA", "source": "group_ct:Control|Control_Andrews2022|Macrophage", "text": "+LRP8 +DOCK3 +DDX49 +GPR108 +DNAAF11 +GNPDA2 +HEMK1 +DTWD1", "up": ["LRP8", "DOCK3", "DDX49", "GPR108", "DNAAF11", "GNPDA2", "HEMK1", "DTWD1"], "down": [], "n_prompt_genes": 15550, "temperature": 0.0, "seed": 0}

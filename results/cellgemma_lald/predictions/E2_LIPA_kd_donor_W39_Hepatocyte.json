@@ -1,0 +1,1 @@
+{"key": "E2_LIPA_kd_donor_W39_Hepatocyte", "perturbation": "Gene knockdown: LIPA", "source": "donor_ct:Control|W39|Hepatocyte", "text": "+MLPH +ZNF692 +AP4S1 +C14ORF119 +MIIP +ZNHIT1 +KRT10 +NFU1 +CGRRF1 +AMZ1", "up": ["MLPH", "ZNF692", "AP4S1", "C14ORF119", "MIIP", "ZNHIT1", "KRT10", "NFU1", "CGRRF1", "AMZ1"], "down": [], "n_prompt_genes": 16526, "temperature": 0.0, "seed": 0}

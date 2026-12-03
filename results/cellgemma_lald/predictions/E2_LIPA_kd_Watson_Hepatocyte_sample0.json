@@ -1,0 +1,1 @@
+{"key": "E2_LIPA_kd_Watson_Hepatocyte_sample0", "perturbation": "Gene knockdown: LIPA", "source": "group_ct:Control|Control_Watson2025|Hepatocyte", "text": "+BAG4 +GLO1", "up": ["BAG4", "GLO1"], "down": [], "n_prompt_genes": 18110, "temperature": 0.7, "seed": 0}

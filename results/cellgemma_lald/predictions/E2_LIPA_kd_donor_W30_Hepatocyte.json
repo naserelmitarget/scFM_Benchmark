@@ -1,0 +1,1 @@
+{"key": "E2_LIPA_kd_donor_W30_Hepatocyte", "perturbation": "Gene knockdown: LIPA", "source": "donor_ct:Control|W30|Hepatocyte", "text": "+BAZ1B +EEF1G +PPIA +KLF11 +TIMM50 +ZNHIT1 +KRT10 +WDCP +BET1 +SNCG", "up": ["BAZ1B", "EEF1G", "PPIA", "KLF11", "TIMM50", "ZNHIT1", "KRT10", "WDCP", "BET1", "SNCG"], "down": [], "n_prompt_genes": 16208, "temperature": 0.0, "seed": 0}

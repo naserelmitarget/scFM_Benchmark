@@ -1,0 +1,69 @@
+key,perturbation,source,n_up,n_down,n_prompt_genes,first_tokens
+E0_MYC_kd_K562,Gene knockdown: MYC,k562_cell0,243,248,6219,+GYPB -VIM +BLVRB -WDR43 +HBZ -RRP1B +SLC25A37 -TSR1 +ALAS2 -PSMG1
+E0_panobinostat_A549,Drug name: Panobinostat,tahoe_cell0,249,250,7723,+HSP90AA1 -MDM2 +H1-0 -CA12 +H3-3B -SMAD3 +DHRS2 -FNDC3B +ARL6IP1 -PTPRJ
+E1_LIPA_kd_K562,Gene knockdown: LIPA,k562_cell0,248,247,6219,+BLVRB -MDN1 +LGALS1 -MS4A4A +SLC25A1 -HNRNPC +SLC7A8 -LMNB1 +TUBA1A -H2AZ1
+E1_LIPA_kd_K562_cell1,Gene knockdown: LIPA,k562_cell1,244,245,5773,+HBG2 -APOE +HBZ -PRSS57 +BLVRB -GADD45GIP1 +SLC25A37 -ACTB +HBA1 -NDUFA8
+E1_LIPA_kd_K562_cell2,Gene knockdown: LIPA,k562_cell2,203,211,5364,+HBZ -PKM +BLVRB -NEFH +HBG2 -MT-ND4L +SLC25A37 -HSPA8 +MYL4 -VIM
+E2_LIPA_kd_Control_Andrews2022_Cholangiocyte,Gene knockdown: LIPA,group_ct:Control|Control_Andrews2022|Cholangiocyte,51,0,16614,+RBIS +DDX49 +MOAP1 +POP4 +HACD4 +MLF1 +CPED1 +CD3G +H1-5 +PTTG1
+E2_LIPA_kd_Control_Andrews2022_Endothelial,Gene knockdown: LIPA,group_ct:Control|Control_Andrews2022|Endothelial,17,0,16930,+TDRD9 +DDX49 +POP4 +CENPN +PTTG1 +EEF1G +CENPN +CCNB1 +CKS1B +SGO2
+E2_LIPA_kd_Control_Andrews2022_Hepatocyte,Gene knockdown: LIPA,group_ct:Control|Control_Andrews2022|Hepatocyte,9,0,17952,+DCBLD2 +PDE1C +AP4S1 +C14ORF119 +H1-5 +PTTG1 +KIFC1 +CCNB1 +CKS1B +DCTN3
+E2_LIPA_kd_Control_Andrews2022_Macrophage,Gene knockdown: LIPA,group_ct:Control|Control_Andrews2022|Macrophage,8,0,15550,+LRP8 +DOCK3 +DDX49 +GPR108 +DNAAF11 +GNPDA2 +HEMK1 +DTWD1
+E2_LIPA_kd_Control_Andrews2022_Stellate_Fibro,Gene knockdown: LIPA,group_ct:Control|Control_Andrews2022|Stellate_Fibro,455,0,16308,+DCBLD2 +ELK3 +NPC2 +EEF1G +RPL19 +PPIA +PPP1CA +HMGA1 +S100A10 +ARRDC4
+E2_LIPA_kd_Control_Andrews2022_T_NK,Gene knockdown: LIPA,group_ct:Control|Control_Andrews2022|T_NK,164,0,14730,+MAGOH +NFU1 +DDX49 +POP4 +TRUB2 +DDX49 +RPL22L1 +ZC3H10 +ANKLE1 +SDR42E1
+E2_LIPA_kd_Control_Andrews2022_Whole_liver,Gene knockdown: LIPA,group_all:Control|Control_Andrews2022|Whole_liver,22,0,18181,+DCBLD2 +PDE1C +AP4S1 +PTTG1 +H1-5 +CCNB1 +CKS1B +KIFC1 +PRC1 +SGO2
+E2_LIPA_kd_Control_Watson2025_Cholangiocyte,Gene knockdown: LIPA,group_ct:Control|Control_Watson2025|Cholangiocyte,2,0,16286,+PARP6 +AGAP3
+E2_LIPA_kd_Control_Watson2025_Endothelial,Gene knockdown: LIPA,group_ct:Control|Control_Watson2025|Endothelial,6,0,17210,+SLC9A5 +DDX49 +RBIS +NAT9 +ATG4D +KRT10
+E2_LIPA_kd_Control_Watson2025_Hepatocyte,Gene knockdown: LIPA,group_ct:Control|Control_Watson2025|Hepatocyte,408,87,18110,+CLTC -FGG +DCBLD2 -CP +ITPRID2 -FGA +MALT1 -FN1 +MYO6 -SLC7A2
+E2_LIPA_kd_Control_Watson2025_Macrophage,Gene knockdown: LIPA,group_ct:Control|Control_Watson2025|Macrophage,4,0,16796,+ZKSCAN3 +DDX49 +HACD4 +ADGRG5
+E2_LIPA_kd_Control_Watson2025_Stellate_Fibro,Gene knockdown: LIPA,group_ct:Control|Control_Watson2025|Stellate_Fibro,5,0,17052,+ATG4D +IKZF4 +ZC2HC1A +SLC9A5 +ATG4D +PLA2G4C
+E2_LIPA_kd_Control_Watson2025_T_NK,Gene knockdown: LIPA,group_ct:Control|Control_Watson2025|T_NK,10,0,15922,+TRUB2 +DDX49 +POP4 +DDX49 +RPL22L1 +MRPS15 +BATF3 +RUFY4 +LPXN +AP1S3
+E2_LIPA_kd_Control_Watson2025_Whole_liver,Gene knockdown: LIPA,group_all:Control|Control_Watson2025|Whole_liver,10,0,18385,+CLTC +ZNF692 +DDX49 +DRC1 +KRT10 +EFCAB5 +NFU1 +IRX5 +SPRYD7 +MIIP
+E2_LIPA_kd_LALD_Hepatocyte,Gene knockdown: LIPA,group_ct:LALD|LALD_Oman|Hepatocyte,246,246,17015,+PDHX -FGG +BAZ1B -FGA +ZBTB25 -FASN +SYF2 -BDH1 +UBC -SLC39A14
+E2_LIPA_kd_Watson_Hepatocyte_sample0,Gene knockdown: LIPA,group_ct:Control|Control_Watson2025|Hepatocyte,2,0,18110,+BAG4 +GLO1
+E2_LIPA_kd_Watson_Hepatocyte_sample1,Gene knockdown: LIPA,group_ct:Control|Control_Watson2025|Hepatocyte,41,0,18110,+ME1 +MYO6 +NPC2 +SLC9A5 +THBS4 +NYAP1 +NQO1 +TERB1 +NFU1 +CYB5D1
+E2_LIPA_kd_Watson_Hepatocyte_sample2,Gene knockdown: LIPA,group_ct:Control|Control_Watson2025|Hepatocyte,58,0,18110,+MLPH +ZNF692 +MIIP +C1ORF56 +PTTG1 +IGSF9B +H1-5 +MYBL1 +LSM4 +CPED1
+E2_LIPA_kd_donor_C41_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|C41|Hepatocyte,23,0,17449,+AP4S1 +SLC9A5 +DRC1 +PTTG1 +NFU1 +DDX49 +NUBP2 +NRL +H1-5 +SDR42E1
+E2_LIPA_kd_donor_C58_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|C58|Hepatocyte,35,0,15307,+TPTE2 +RPS4X +AP4S1 +CPED1 +FAM241A +PAIP2B +NUBP2 +CD8B +H2BC11 +H1-5
+E2_LIPA_kd_donor_C70_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|C70|Hepatocyte,22,0,17161,+DCBLD2 +PDE1C +EEF1G +GNPDA2 +C14ORF119 +BAZ1B +GPX7 +MIIP +H1-5 +NECAP2
+E2_LIPA_kd_donor_C72_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|C72|Hepatocyte,22,0,17278,+DCBLD2 +PDE1C +AP4S1 +C14ORF119 +H1-5 +PTTG1 +CCNB1 +H2BC11 +KIFC1 +CKS1B
+E2_LIPA_kd_donor_W17_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W17|Hepatocyte,448,50,12901,+PASK -HNRNPA2B1 +ST8SIA5 -IGF2BP2 +ASAH1 -UBE2D3 +HLA-B -SLC38A2 +FTH1 -EML4
+E2_LIPA_kd_donor_W23_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W23|Hepatocyte,248,249,16823,+DCBLD2 -SORBS1 +CXCL8 -FGA +HMGA1 -BDH1 +G0S2 -ALDH8A1 +EEF1A1 -ELL2
+E2_LIPA_kd_donor_W24_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W24|Hepatocyte,23,0,16847,+GNA11 +DRC1 +LYPD5 +NYAP1 +ASIC3 +DBP +TIMM50 +CD3G +CD8B +SOAT2
+E2_LIPA_kd_donor_W25_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W25|Hepatocyte,22,0,16560,+AP4S1 +NFU1 +PTTG1 +ZNF846 +H1-5 +H2BC11 +CCNB1 +DCTN3 +NCAPG2 +INCENP
+E2_LIPA_kd_donor_W26_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W26|Hepatocyte,240,243,16148,+TFPI2 -FGG +CXCL8 -FGA +PTGS2 -LEPR +GDF15 -FGB +CXCL3 -TF
+E2_LIPA_kd_donor_W30_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W30|Hepatocyte,10,0,16208,+BAZ1B +EEF1G +PPIA +KLF11 +TIMM50 +ZNHIT1 +KRT10 +WDCP +BET1 +SNCG
+E2_LIPA_kd_donor_W31_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W31|Hepatocyte,131,0,16218,+AP4S1 +ZNF846 +DDX49 +RBIS +C14ORF119 +CPED1 +COPS9 +NUBP2 +NRL +H1-5
+E2_LIPA_kd_donor_W36_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W36|Hepatocyte,22,0,16065,+CERS2 +ZNF846 +MLF1 +SLC9A5 +ARL4D +PAIP2B +NUBP2 +PDK2 +DDX49 +TMEM205
+E2_LIPA_kd_donor_W39_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W39|Hepatocyte,10,0,16526,+MLPH +ZNF692 +AP4S1 +C14ORF119 +MIIP +ZNHIT1 +KRT10 +NFU1 +CGRRF1 +AMZ1
+E2_LIPA_kd_donor_W40_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W40|Hepatocyte,22,0,16109,+CERS2 +ZNF846 +MAPK8IP1 +NUBP2 +PAIP2B +ATG4D +TIMM50 +THBS4 +MIIP +KIAA2013
+E2_LIPA_kd_donor_W6_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W6|Hepatocyte,249,244,16337,+EEF1G -FGG +EEF1A1 -ALDH8A1 +HMGA1 -ELL2 +PABPC1 -FGA +LTBP4 -CPS1
+E2_LIPA_kd_donor_W7_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W7|Hepatocyte,21,0,16791,+ZNF846 +PTTG1 +DDX49 +H1-5 +CHTF18 +TIMM50 +NUBP2 +ZNF77 +RRM1 +TMEM205
+E2_LIPA_kd_donor_W8_Hepatocyte,Gene knockdown: LIPA,donor_ct:Control|W8|Hepatocyte,9,0,16369,+ZNF846 +ST8SIA5 +PAIP2B +DDX49 +FAM241A +ZNF441 +H1-5 +H2BC11 +CHTF18 +PTTG1
+E3_Atorvastatin_10uM_A549,Drug name: Atorvastatin,tahoe_cell0,247,240,7723,+HSP90AA1 -CLINT1 +PFKFB3 -IRAK2 +GPI -TM4SF1 +NCOR2 -KYNU +LTBP4 -ELL2
+E3_Atorvastatin_10uM_ControlAndrews_Hepatocyte,Drug name: Atorvastatin,group_ct:Control|Control_Andrews2022|Hepatocyte,248,239,17952,+FTH1 -FN1 +NDRG1 -ADH1A +GPI -SLC39A14 +BCL2L1 -PSD3 +P4HB -EXT1
+E3_Atorvastatin_10uM_ControlWatson_Hepatocyte,Drug name: Atorvastatin,group_ct:Control|Control_Watson2025|Hepatocyte,249,247,18110,+ZNF395 -CPS1 +NDRG1 -SORBS2 +ZNF292 -PSD3 +GPI -ELL2 +ALDOA -EXT1
+E3_Atorvastatin_10uM_LALD_Hepatocyte,Drug name: Atorvastatin,group_ct:LALD|LALD_Oman|Hepatocyte,246,246,17015,+FTH1 -ADH1A +GAPDH -SLC39A14 +GPI -PSD3 +P4HB -FN1 +DHRS3 -RAPH1
+E3_Atorvastatin_10uM_LALD_Macrophage,Drug name: Atorvastatin,group_ct:LALD|LALD_Oman|Macrophage,394,71,14634,+TIMM29 -CYBA +MMACHC -SAT1 +KCNC2 -SERPING1 +CPHXL2 -LEMD3 +PEX5 -GK
+E3_Atorvastatin_10uM_LALD_Whole_liver,Drug name: Atorvastatin,group_all:LALD|LALD_Oman|Whole_liver,249,241,17358,+FTH1 -ADH1A +GPI -SLC39A14 +GAPDH -FN1 +P4HB -PSD3 +NDRG1 -MAGI1
+E3_Atorvastatin_1uM_A549,Drug name: Atorvastatin,tahoe_cell0,343,148,7723,+HSP90AA1 -CLINT1 +PFKFB3 -IRAK2 +GPI -TM4SF1 +NCOR2 -KYNU +LTBP4 -ELL2
+E3_Atorvastatin_1uM_ControlAndrews_Hepatocyte,Drug name: Atorvastatin,group_ct:Control|Control_Andrews2022|Hepatocyte,250,246,17952,+FTH1 -FN1 +NDRG1 -ADH1A +GPI -SLC39A14 +ERO1A -PSD3 +P4HB -MTUS1
+E3_Atorvastatin_1uM_ControlWatson_Hepatocyte,Drug name: Atorvastatin,group_ct:Control|Control_Watson2025|Hepatocyte,248,240,18110,+ZNF395 -CPS1 +NDRG1 -SORBS2 +ZNF292 -PCCA +GPI -PSD3 +ALDOA -ELL2
+E3_Atorvastatin_1uM_LALD_D1_Hepatocyte,Drug name: Atorvastatin,donor_ct:LALD|D1|Hepatocyte,247,248,16168,+FTH1 -ADH1A +GPI -PSD3 +GAPDH -SLC39A14 +P4HB -ALB +HNRNPA1 -ALDH8A1
+E3_Atorvastatin_1uM_LALD_D2_Hepatocyte,Drug name: Atorvastatin,donor_ct:LALD|D2|Hepatocyte,246,245,16219,+FTH1 -ADH1A +GAPDH -SLC39A14 +GPI -PSD3 +NDRG1 -FN1 +ERO1A -SHLD2
+E3_Atorvastatin_1uM_LALD_D3_Hepatocyte,Drug name: Atorvastatin,donor_ct:LALD|D3|Hepatocyte,249,244,16051,+FTH1 -ADH1A +GAPDH -SLC39A14 +GPI -MT-CYB +P4HB -PSD3 +MATR3 -FN1
+E3_Atorvastatin_1uM_LALD_Hepatocyte,Drug name: Atorvastatin,group_ct:LALD|LALD_Oman|Hepatocyte,443,48,17015,+FTH1 -ADH1A +GAPDH -SLC39A14 +GPI -PSD3 +P4HB -FN1 +AGAP1 -RAPH1
+E3_Atorvastatin_1uM_LALD_Macrophage,Drug name: Atorvastatin,group_ct:LALD|LALD_Oman|Macrophage,237,240,14634,+TIMM29 -CYBA +MMACHC -SAT1 +KCNC2 -SERPING1 +CPHXL2 -LEMD3 +RNF227 -GK
+E3_Atorvastatin_1uM_LALD_Whole_liver,Drug name: Atorvastatin,group_all:LALD|LALD_Oman|Whole_liver,395,100,17358,+FTH1 -PAH +MATR3 -CYP3A5 +GAPDH -FN1 +RPS2 -FGG +RPL21 -RAPH1
+E3_Rosuvastatin_1uM_A549,Drug name: Rosuvastatin,tahoe_cell0,211,231,7723,+RPS17 -FTH1 +RPS27A -ITGB1 +RPL31 -GAPDH +SET -IRF1 +NCL -NCOA7
+E3_Rosuvastatin_1uM_ControlAndrews_Hepatocyte,Drug name: Rosuvastatin,group_ct:Control|Control_Andrews2022|Hepatocyte,248,249,17952,+ALDOA -ADH1A +EEF1A1 -EHBP1 +HSP90AB1 -COBL +HSPA8 -APOC3 +ENO1 -ALDH8A1
+E3_Rosuvastatin_1uM_ControlWatson_Hepatocyte,Drug name: Rosuvastatin,group_ct:Control|Control_Watson2025|Hepatocyte,248,245,18110,+ALDOA -ZBTB20 +EEF1A1 -CPS1 +EIF1 -SORBS2 +RPL3 -ELL2 +PCBP2 -NSUN6
+E3_Rosuvastatin_1uM_LALD_Hepatocyte,Drug name: Rosuvastatin,group_ct:LALD|LALD_Oman|Hepatocyte,245,245,17015,+FTH1 -FASN +ALDOA -ADH1A +ENO1 -SLC39A14 +VIM -PSD3 +STC1 -ADH1A
+E3_Rosuvastatin_1uM_LALD_Macrophage,Drug name: Rosuvastatin,group_ct:LALD|LALD_Oman|Macrophage,432,0,14634,+ITGA2 +CBX7 +TNS1 +COMMD7 +KLHL36 +NOL3 +TMEM154 +ZNF34 +METTL5 +BLOC1S3
+E3_Rosuvastatin_1uM_LALD_Whole_liver,Drug name: Rosuvastatin,group_all:LALD|LALD_Oman|Whole_liver,248,249,17358,+FTH1 -FASN +ALDOA -INSIG1 +ENO1 -DDX5 +FTL -SLC39A14 +HSPA8 -ALB
+E3_Simvastatin_1uM_A549,Drug name: Simvastatin,tahoe_cell0,245,244,7723,+AHNAK -ETNK1 +PLEC -BTG1 +AHNAK2 -FTH1 +MSN -NCOA7 +MYH9 -RICTOR
+E3_Simvastatin_1uM_ControlAndrews_Hepatocyte,Drug name: Simvastatin,group_ct:Control|Control_Andrews2022|Hepatocyte,10,0,17952,+APLP2 +NCAPG2 +CENPN +KIF22 +CCNB1 +SHCBP1 +LMNB2 +PEBP1 +PTTG1 +SUV39H1
+E3_Simvastatin_1uM_ControlWatson_Hepatocyte,Drug name: Simvastatin,group_ct:Control|Control_Watson2025|Hepatocyte,247,242,18110,+APLP2 -FN1 +ALDOA -PSD3 +FTH1 -RAPH1 +PSAP -FKBP5 +CPD -TFPI
+E3_Simvastatin_1uM_LALD_Hepatocyte,Drug name: Simvastatin,group_ct:LALD|LALD_Oman|Hepatocyte,400,91,17015,+APLP2 -ADH1A +ALDOA -SRRM2 +GPI -SHLD2 +NDRG1 -ALB +PABPC1 -FN1
+E3_Simvastatin_1uM_LALD_Macrophage,Drug name: Simvastatin,group_ct:LALD|LALD_Oman|Macrophage,369,116,14634,+SLC39A8 -TPT1 +ZNF384 -TMSB10 +GOLGA8K -SH3BGRL3 +ZNF521 -HSP90AA1 +MT-ND6 -FTL
+E3_Simvastatin_1uM_LALD_Whole_liver,Drug name: Simvastatin,group_all:LALD|LALD_Oman|Whole_liver,246,245,17358,+APLP2 -ADH1A +ALDOA -FASN +GPI -CYP2E1 +NDRG1 -ALDH8A1 +P4HB -UGT2B4
+E4_LIPA_kd_plus_Atorvastatin_1uM_ControlWatson_Hepatocyte,Gene knockdown: LIPA,group_ct:Control|Control_Watson2025|Hepatocyte,448,47,18110,+UBC -CPS1 +NDRG1 -SORBS2 +HK2 -PSD3 +ALDOA -FOXO1 +ENO1 -PPARGC1A

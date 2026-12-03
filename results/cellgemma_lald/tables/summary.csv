@@ -1,0 +1,9 @@
+item,result
+Sanity (MYC knockdown lists MYC targets down),"['MYC', 'NPM1', 'NCL', 'ODC1', 'NME1', 'PA2G4', 'HSPD1', 'SRM', 'EIF4A1']"
+"Prompts whose output contains no '-' gene (degenerate, '+'-only lists)",31 of 68; among the liver-source LIPA-knockdown prompts: 29 of 35; shipped-cell prompts (E0/E1/A549): 0 of 9
+"LIPA knockdown, LIPA itself called down (K562 / control hepatocyte Watson / Andrews)",False / False / False
+Hepatocyte direction accuracy up / down (null),Watson: 0.50 / 0.77 (null 0.44 / 0.56); Andrews: 0.43 / nan
+"Hepatocyte Fisher p, predicted-up in measured-up DEGs / predicted-down in measured-down",Watson: 3.12e-01 / 6.69e-05
+Consensus over 17 control donors (hepatocytes),"0 genes up, 0 down in >= 50% of donors"
+"Statin canonical response genes up (A549 / control hepatocyte / LAL-D hepatocyte, atorvastatin 1 µM)",['FDFT1'] / [] / []
+"Statin on LAL-D hepatocytes: reversal fraction (atorvastatin 1 µM, vs Watson)",0.39

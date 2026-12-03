@@ -1,0 +1,1 @@
+{"key": "E2_LIPA_kd_Control_Watson2025_Macrophage", "perturbation": "Gene knockdown: LIPA", "source": "group_ct:Control|Control_Watson2025|Macrophage", "text": "+ZKSCAN3 +DDX49 +HACD4 +ADGRG5", "up": ["ZKSCAN3", "DDX49", "HACD4", "ADGRG5"], "down": [], "n_prompt_genes": 16796, "temperature": 0.0, "seed": 0}

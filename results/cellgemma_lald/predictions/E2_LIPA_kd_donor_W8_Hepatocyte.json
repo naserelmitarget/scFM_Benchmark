@@ -1,0 +1,1 @@
+{"key": "E2_LIPA_kd_donor_W8_Hepatocyte", "perturbation": "Gene knockdown: LIPA", "source": "donor_ct:Control|W8|Hepatocyte", "text": "+ZNF846 +ST8SIA5 +PAIP2B +DDX49 +FAM241A +ZNF441 +H1-5 +H2BC11 +CHTF18 +PTTG1", "up": ["ZNF846", "ST8SIA5", "PAIP2B", "DDX49", "FAM241A", "ZNF441", "H2BC11", "CHTF18", "PTTG1"], "down": [], "n_prompt_genes": 16369, "temperature": 0.0, "seed": 0}

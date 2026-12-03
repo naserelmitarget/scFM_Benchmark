@@ -1,0 +1,5 @@
+rank,gene,predicted,measured_log2FC,measured_padj,agrees
+1,ZKSCAN3,up,,,False
+2,DDX49,up,-1.35643516059447,0.0399009918059766,False
+3,HACD4,up,0.651252170658694,0.222312060742495,True
+4,ADGRG5,up,,,False

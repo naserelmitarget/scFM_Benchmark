@@ -321,3 +321,16 @@ Direct Geneformer V2-104M forward passes over all 7,866 HLiCA nuclei (`scripts/1
 | Spearman(KO gene shift, OE gene shift) | 0.03 hepatocytes, −0.5 cholangiocytes / endothelium | | |
 
 Conclusion: on healthy nuclei the pretrained model's knockout operator barely changes the context (two orders of magnitude below between-type distances), relocates no cells, does not move nuclei towards the measured LAL-D state (if anything slightly away) and does not rank the measured DEGs above background; overexpression is dominated by the positional displacement of every other token and is not the inverse of the knockout. This confirms §9 genome-wide: Geneformer recognises LAL-D after fine-tuning but cannot derive the secondary SREBP2/lipogenic response from the loss of a single lowly ranked enzyme token. Predicting it needs perturbation-outcome training data in liver cells, a measured response as a prompt (Stack), or fine-tuning on the cohort. Tables in `output/hlica_lipa/`.
+
+### 10.3 CellGemma on LIPA knockdown and statins, compared with the LAL-D cohort (notebook 11, 3 December 2026)
+68 prompts on one 910B (104 min; 12 s load, ~6 tokens/s, 1,000-token answers ≈ 250 up + 250 down genes). Full write-up: `results/cellgemma_lald/REPORT_CellGemma_LIPA_statin_vs_LALD.md`.
+
+| Test | Result |
+|---|---|
+| Model-card sanity (Panobinostat on A549, MYC knockdown on K562) | correct: histone/proliferation genes up and MDM2 down; MYC, NPM1, NCL, ODC1, NME1, HSPD1, SRM down and erythroid genes up |
+| LIPA knockdown on K562 (in-domain) | stable across cells (Jaccard 0.53), generic K562 differentiation response; PCSK9 / ABCA1 / HMGCS1 / SQLE up in one or two cells; LIPA itself never listed |
+| LIPA knockdown on the patients' control nuclei (35 prompts: 7 cell types × 2 datasets, 17 donors, replicates) | 29 of 35 answers degenerate ("+"-only lists of generic proliferation genes); no gene called in ≥ 50 % of the 17 donors; replicates Jaccard 0.0; lipid / lysosome panel never called (one LDLR down) |
+| The one full liver answer (Watson hepatocytes) vs measured LAL-D DEGs | down list 77 % direction-concordant (null 56 %), 39 of 84 in measured down-DEGs (22 expected, p = 7e-5); up list at chance. But the same "hepatocyte secreted / metabolic genes down" list is returned for every perturbation on liver sources, statins included: a generic hepatocyte-identity axis, not LIPA biology |
+| Statins (24 prompts) | canonical SREBP2 response never reproduced (LDLR / HMGCR / INSIG1 even down in several liver prompts); hepatocytes get a HIF-1 / glycolysis list (NDRG1, HK2, PGK1, SLC2A1, BHLHE40, VEGFA) = the Tahoe drug-stress signature; atorvastatin vs simvastatin Jaccard 0.05, 1 vs 10 µM 0.30, between the three patients 0.06–0.14; on LAL-D hepatocytes the prediction goes with the disease (reversal fraction 0.39) |
+
+Conclusion: CellGemma is the only model here that takes a drug as a molecule and returns directional gene lists, and it is credible inside its cell-line training domain. On liver nuclei its outputs collapse, and on the LAL-D question it fails like the other four: no model has learned the lysosomal-cholesterol → SREBP2 causality, and the only agreement with the patients is a generic stress/identity axis. Making it useful for the cohort would need fine-tuning on perturbation outcomes measured in hepatocytes or liver nuclei.
